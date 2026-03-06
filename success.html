@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+<title>Commande confirmée | THE-HØØDX</title>
+
+<style>
+
+body{
+font-family:Arial, sans-serif;
+background:#f5f5f5;
+margin:0;
+padding:0;
+}
+
+.container{
+max-width:900px;
+margin:80px auto;
+background:white;
+padding:40px;
+border-radius:10px;
+box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+.success{
+text-align:center;
+margin-bottom:40px;
+}
+
+.success h1{
+font-size:40px;
+}
+
+.order-items{
+margin-top:30px;
+}
+
+.item{
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid #eee;
+padding:20px 0;
+}
+
+.item img{
+width:70px;
+border-radius:6px;
+}
+
+.item-info{
+flex:1;
+margin-left:20px;
+}
+
+.total{
+margin-top:30px;
+font-size:22px;
+font-weight:bold;
+text-align:right;
+}
+
+.button{
+display:inline-block;
+margin-top:40px;
+padding:15px 30px;
+background:black;
+color:white;
+text-decoration:none;
+border-radius:6px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="success">
+
+<h1>Commande confirmée 🎉</h1>
+
+<p>Merci pour votre achat chez <b>THE-HØØDX</b></p>
+
+</div>
+
+<div class="order-items" id="order-items"></div>
+
+<div class="total">
+
+Total payé : <span id="total"></span>
+
+</div>
+
+<div style="text-align:center">
+
+<a href="index.html" class="button">
+Retour à la boutique
+</a>
+
+</div>
+
+</div>
+
+<script>
+
+const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+const container = document.querySelector("#order-items");
+
+let total = 0;
+
+cart.forEach(item=>{
+
+const div = document.createElement("div");
+
+div.classList.add("item");
+
+div.innerHTML = `
+
+<img src="${item.image}">
+
+<div class="item-info">
+
+<h3>${item.name}</h3>
+
+<p>Taille : ${item.size}</p>
+
+</div>
+
+<span>${item.price}$</span>
+
+`;
+
+container.appendChild(div);
+
+total += item.price;
+
+});
+
+document.querySelector("#total").textContent = total + "$";
+
+// vider panier après achat
+localStorage.removeItem("cart");
+
+</script>
+
+</body>
+
+</html>

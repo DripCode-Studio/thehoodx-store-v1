@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Checkout | THE-HØØDX</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="site-header">
+<a href="index.html">
+<img src="logo-thehoodx.png" class="site-logo">
+</a>
+</header>
+
+<div class="checkout-container">
+
+<h1>Votre Panier</h1>
+
+<div id="checkout-items"></div>
+
+<div class="checkout-summary">
+
+<div>
+<span>Total :</span>
+<span id="checkout-total"></span>
+</div>
+
+<input type="text" id="promo-code" placeholder="Code promo">
+
+<button id="apply-promo">
+Appliquer
+</button>
+<div>
+
+<span>Taxes :</span>
+<span id="taxes"></span>
+</div>
+
+<div>
+<span>Livraison :</span>
+<span id="shipping">10$</span>
+</div>
+
+<h2>
+Total final : <span id="final-total"></span>
+</h2>
+
+<button class="checkout-btn">
+Payer
+</button>
+
+</div>
+
+</div>
+
+<script src="checkout.js"></script>
+
+</body>
+</html>
